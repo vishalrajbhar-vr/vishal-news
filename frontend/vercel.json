@@ -1,0 +1,17 @@
+{
+  "functions": {
+    "api/news-preview.js": {
+      "includeFiles": "dist/index.html"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/news/:id",
+      "destination": "/api/news-preview?id=:id"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

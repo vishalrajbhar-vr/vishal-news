@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/jpeg" href="/images/News_tooth.jpeg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#002161" />
+  <meta name="description"
+    content="News Tooth is an independent digital news publication covering national, international, business, sports, technology and news from across India." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="News Tooth" />
+  <meta property="og:title" content="News Tooth | Latest News, Breaking News &amp; Updates" />
+  <meta property="og:description"
+    content="News Tooth is an independent digital news publication covering national, international, business, sports, technology and news from across India." />
+  <meta property="og:image" content="https://www.newstooth.in/images/News_tooth.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="News Tooth | Latest News, Breaking News &amp; Updates" />
+  <meta name="twitter:description"
+    content="News Tooth is an independent digital news publication covering national, international, business, sports, technology and news from across India." />
+  <meta name="twitter:image" content="https://www.newstooth.in/images/News_tooth.jpeg" />
+  <title>News Tooth | Latest News, Breaking News & Updates</title>
+
+  <script>
+    try {
+      const language = localStorage.getItem("news-language") === "en" ? "en" : "hi";
+      document.documentElement.dataset.language = language;
+      document.documentElement.lang = language;
+    } catch {
+      document.documentElement.dataset.language = "hi";
+      document.documentElement.lang = "hi";
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>
