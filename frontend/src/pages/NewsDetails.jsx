@@ -420,32 +420,32 @@ function NewsDetails() {
 
   // SHARE
 
- // SHARE
+  const handleShare = async () => {
+    try {
+      const publicSiteUrl = (
+        import.meta.env.VITE_PUBLIC_SITE_URL ||
+        window.location.origin
+      ).replace(/\/+$/, "");
 
-const handleShare = async () => {
-  try {
-    const publicSiteUrl = (
-      import.meta.env.VITE_PUBLIC_SITE_URL ||
-      window.location.origin
-    ).replace(/\/+$/, "");
+      const newsSlug = selectedNews.slug || id;
 
-    const newsSlug = selectedNews.slug || id;
+      const shareUrl = `${publicSiteUrl}/news/${encodeURIComponent(newsSlug)}`;
 
-    const shareUrl = `${publicSiteUrl}/news/${encodeURIComponent(newsSlug)}`;
-
-    if (navigator.share) {
-      await navigator.share({
-        url: shareUrl,
-      });
-    } else {
-      await navigator.clipboard.writeText(shareUrl);
+      if (navigator.share) {
+        // केवल URL शेयर करो, title और text नहीं।
+        await navigator.share({
+          url: shareUrl,
+        });
+      } else {
+        await navigator.clipboard.writeText(shareUrl);
+      }
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        console.error("Share error:", error);
+      }
     }
-  } catch (error) {
-    if (error.name !== "AbortError") {
-      console.error("News sharing error:", error);
-    }
-  }
-};
+  };
+
 
   // RETURN
 
