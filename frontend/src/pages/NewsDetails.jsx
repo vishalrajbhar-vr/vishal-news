@@ -420,26 +420,32 @@ function NewsDetails() {
 
   // SHARE
 
-  const handleShare = async () => {
-    try {
-      if (navigator.share) {
-        await navigator.share({
-          title,
-          text: title,
-          url: window.location.href,
-        });
-      } else {
-        await navigator.clipboard.writeText(
-          `${title}\n${window.location.href}`
-        );
-      }
-    } catch (error) {
-      console.log(
-        "Share cancelled:",
-        error
-      );
+ // SHARE
+
+const handleShare = async () => {
+  try {
+    const publicSiteUrl = (
+      import.meta.env.VITE_PUBLIC_SITE_URL ||
+      window.location.origin
+    ).replace(/\/+$/, "");
+
+    const newsSlug = selectedNews.slug || id;
+
+    const shareUrl = `${publicSiteUrl}/news/${encodeURIComponent(newsSlug)}`;
+
+    if (navigator.share) {
+      await navigator.share({
+        url: shareUrl,
+      });
+    } else {
+      await navigator.clipboard.writeText(shareUrl);
     }
-  };
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      console.error("News sharing error:", error);
+    }
+  }
+};
 
   // RETURN
 
