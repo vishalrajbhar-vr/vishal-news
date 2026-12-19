@@ -420,7 +420,8 @@ function NewsDetails() {
 
   // SHARE
 
-  const handleShare = async () => {
+
+  const handleShare = () => {
     try {
       const publicSiteUrl = (
         import.meta.env.VITE_PUBLIC_SITE_URL ||
@@ -431,18 +432,19 @@ function NewsDetails() {
 
       const shareUrl = `${publicSiteUrl}/news/${encodeURIComponent(newsSlug)}`;
 
-      if (navigator.share) {
-        // केवल URL शेयर करो, title और text नहीं।
-        await navigator.share({
-          url: shareUrl,
-        });
-      } else {
-        await navigator.clipboard.writeText(shareUrl);
-      }
+      const whatsappText = `${title}\n${shareUrl}`;
+
+      const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
+        whatsappText
+      )}`;
+
+      window.open(
+        whatsappUrl,
+        "_blank",
+        "noopener,noreferrer"
+      );
     } catch (error) {
-      if (error.name !== "AbortError") {
-        console.error("Share error:", error);
-      }
+      console.error("WhatsApp sharing error:", error);
     }
   };
 
